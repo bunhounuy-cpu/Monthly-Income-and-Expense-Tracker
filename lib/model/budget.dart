@@ -1,0 +1,20 @@
+import 'package:uuid/uuid.dart';
+
+var uuid = Uuid();
+
+class Budget {
+  final String id;
+  final int year;
+  final int month;
+  double _limitAmount;
+
+  Budget({required this.year, required this.month, required this._limitAmount})
+    : id = uuid.v4();
+
+  double get limitAmount => _limitAmount;
+
+  set limitAmount(double amount) {
+    if (amount < 0) throw Exception('Amount must be bigger than 0');
+    _limitAmount = amount;
+  }
+}
