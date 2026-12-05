@@ -13,8 +13,8 @@ class Budget {
 
   double get limitAmount => _limitAmount;
 
-  set limitAmount(double amount) {
-    if (amount < 0) throw Exception('Amount must be bigger than 0');
-    _limitAmount = amount;
+  set limitAmount(double newLimitAmount) {
+    if (newLimitAmount <= 0) throw Exception('Amount must be bigger than 0');
+    _limitAmount = newLimitAmount;
   }
 }

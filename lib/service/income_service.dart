@@ -35,8 +35,6 @@ class IncomeService {
     _incomes.remove(income);
   }
 
-  Income? getIncomeById(String id) => _findIncomeOrNull(id);
-
   Income? _findIncomeOrNull(String id) {
     for (final income in _incomes) {
       if (income.id == id) {

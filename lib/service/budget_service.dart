@@ -10,13 +10,13 @@ class BudgetService {
     required int month,
     required double limitAmount,
   }) {
-    _validateYearAndMonth(year: year, month: month);
-
     for (final budget in _budgets) {
       if (budget.year == year && budget.month == month) {
         throw Exception('A budget already exists for $year-$month.');
       }
     }
+
+    if (limitAmount <= 0) throw Exception('Amount must be bigger than 0');
 
     _budgets.add(Budget(year: year, month: month, limitAmount: limitAmount));
   }
@@ -30,19 +30,18 @@ class BudgetService {
     budget.limitAmount = limitAmount;
   }
 
+  void deleteBudget({required String id}) {
+    Budget? budget = _findBudgetOrNull(id);
+    if (budget == null) {
+      throw Exception('Budget with id "$id" was not found.');
+    }
+    _budgets.remove(budget);
+  }
+
   Budget? _findBudgetOrNull(String id) {
     for (final budget in _budgets) {
       if (budget.id == id) return budget;
     }
     return null;
-  }
-
-  void _validateYearAndMonth({required int year, required int month}) {
-    if (year < 1) {
-      throw ArgumentError.value(year, 'year', 'Must be a positive year.');
-    }
-    if (month < 1 || month > 12) {
-      throw ArgumentError.value(month, 'month', 'Must be between 1 and 12.');
-    }
   }
 }

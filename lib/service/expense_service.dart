@@ -35,8 +35,6 @@ class ExpenseService {
     _expenses.remove(expense);
   }
 
-  Expense? getExpenseById(String id) => _findExpenseOrNull(id);
-
   Expense? _findExpenseOrNull(String id) {
     for (final expense in _expenses) {
       if (expense.id == id) {
