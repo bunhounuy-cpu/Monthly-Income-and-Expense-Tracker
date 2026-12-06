@@ -28,9 +28,7 @@ class IncomeService {
 
   void deleteIncome({required String id}) {
     final income = _findIncomeOrNull(id);
-    if (income == null) {
-      throw StateError('Income with id "$id" was not found.');
-    }
+    if (income == null) throw Exception('Income with id "$id" was not found.');
 
     _incomes.remove(income);
   }
