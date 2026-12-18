@@ -5,20 +5,20 @@ class BudgetService {
 
   List<Budget> get budgets => List.unmodifiable(_budgets);
 
-  void addBudget({
-    required int year,
-    required int month,
-    required double limitAmount,
-  }) {
-    for (final budget in _budgets) {
-      if (budget.year == year && budget.month == month) {
-        throw Exception('A budget already exists for $year-$month.');
+  void addBudget(Budget budget) {
+    for (final existing in _budgets) {
+      if (existing.year == budget.year && existing.month == budget.month) {
+        throw Exception(
+          'A budget already exists for ${budget.year}-${budget.month}.',
+        );
       }
     }
 
-    if (limitAmount <= 0) throw Exception('Amount must be bigger than 0');
+    if (budget.limitAmount <= 0) {
+      throw Exception('Amount must be bigger than 0');
+    }
 
-    _budgets.add(Budget(year: year, month: month, limitAmount: limitAmount));
+    _budgets.add(budget);
   }
 
   void updateBudget({required String id, required double limitAmount}) {

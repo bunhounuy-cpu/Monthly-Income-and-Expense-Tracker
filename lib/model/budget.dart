@@ -1,6 +1,6 @@
 import 'package:uuid/uuid.dart';
 
-var uuid = Uuid();
+const _uuid = Uuid();
 
 class Budget {
   final String id;
@@ -9,7 +9,7 @@ class Budget {
   double _limitAmount;
 
   Budget({required this.year, required this.month, required this._limitAmount})
-    : id = uuid.v4();
+    : id = _uuid.v4();
 
   double get limitAmount => _limitAmount;
 

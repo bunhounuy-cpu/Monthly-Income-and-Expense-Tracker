@@ -1,6 +1,6 @@
 import 'package:uuid/uuid.dart';
 
-var uuid = Uuid();
+const _uuid = Uuid();
 
 abstract class Transaction {
   final String id;
@@ -10,9 +10,10 @@ abstract class Transaction {
   final String? note;
 
   Transaction({
+    String? id,
     required this.title,
     required this.amount,
     required this.date,
     this.note,
-  }): id = uuid.v4();
+  }) : id = id ?? _uuid.v4();
 }

@@ -2,19 +2,17 @@ import 'package:Monthly_Income_and_Expense_Tracker/model/budget.dart';
 import 'package:Monthly_Income_and_Expense_Tracker/model/expense.dart';
 import 'package:Monthly_Income_and_Expense_Tracker/model/income.dart';
 import 'package:Monthly_Income_and_Expense_Tracker/service/budget_service.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/service/expense_service.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/service/income_service.dart';
+import 'package:Monthly_Income_and_Expense_Tracker/service/transaction_service.dart';
 
 class FinanceService {
-  final IncomeService incomeService = IncomeService();
-  final ExpenseService expenseService = ExpenseService();
+  final TransactionService transactionService = TransactionService();
   final BudgetService budgetService = BudgetService();
 
   // get all incomes for specific month
   List<Income> getMonthlyIncomes({required int year, required int month}) {
     List<Income> monthlyIncomes = [];
 
-    for (final income in incomeService.incomes) {
+    for (final income in transactionService.incomes) {
       if (income.date.year == year && income.date.month == month) {
         monthlyIncomes.add(income);
       }
@@ -26,7 +24,7 @@ class FinanceService {
   List<Expense> getMonthlyExpenses({required int year, required int month}) {
     List<Expense> monthlyExpenses = [];
 
-    for (Expense expense in expenseService.expenses) {
+    for (Expense expense in transactionService.expenses) {
       if (expense.date.year == year && expense.date.month == month) {
         monthlyExpenses.add(expense);
       }
@@ -93,14 +91,6 @@ class FinanceService {
     if (remaining < 0) return true;
 
     return false;
-  }
-
-  // calculate suggested daily spending limit (remaining / 30)
-  double dailyLimit({required int year, required int month}) {
-    double remaining = getBudgetRemaining(year: year, month: month);
-    double dailyAmount = remaining / 30;
-
-    return dailyAmount;
   }
 
   // calculate total expenses for each category

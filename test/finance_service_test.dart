@@ -1,3 +1,4 @@
+import 'package:Monthly_Income_and_Expense_Tracker/model/budget.dart';
 import 'package:Monthly_Income_and_Expense_Tracker/model/expense.dart';
 import 'package:Monthly_Income_and_Expense_Tracker/model/income.dart';
 import 'package:Monthly_Income_and_Expense_Tracker/service/finance_service.dart';
@@ -7,45 +8,53 @@ void main() {
   test('adds an income with valid information', () {
     final financeService = FinanceService();
 
-    financeService.incomeService.addIncome(
-      title: 'Monthly allowance',
-      amount: 200,
-      date: DateTime(2026, 12, 3),
-      incomeType: IncomeCategory.allowance,
+    financeService.transactionService.addTransaction(
+      Income(
+        title: 'Monthly allowance',
+        amount: 200,
+        date: DateTime(2026, 12, 3),
+        category: IncomeCategory.allowance,
+      ),
     );
 
-    expect(financeService.incomeService.incomes.length, 1);
-    expect(financeService.incomeService.incomes.first.amount, 200);
+    expect(financeService.transactionService.incomes.length, 1);
+    expect(financeService.transactionService.incomes.first.amount, 200);
   });
 
   test('adds an expense with valid information', () {
     final financeService = FinanceService();
 
-    financeService.expenseService.addExpense(
-      title: 'Lunch',
-      amount: 1.25,
-      date: DateTime(2026, 12, 6),
-      expenseType: ExpenseCategory.food,
+    financeService.transactionService.addTransaction(
+      Expense(
+        title: 'Lunch',
+        amount: 1.25,
+        date: DateTime(2026, 12, 6),
+        category: ExpenseCategory.food,
+      ),
     );
 
-    expect(financeService.expenseService.expenses.length, 1);
-    expect(financeService.expenseService.expenses.first.title, 'Lunch');
+    expect(financeService.transactionService.expenses.length, 1);
+    expect(financeService.transactionService.expenses.first.title, 'Lunch');
   });
 
   test('calculates the monthly balance', () {
     final financeService = FinanceService();
 
-    financeService.incomeService.addIncome(
-      title: 'Salary',
-      amount: 300,
-      date: DateTime(2026, 12, 1),
-      incomeType: IncomeCategory.salary,
+    financeService.transactionService.addTransaction(
+      Income(
+        title: 'Salary',
+        amount: 300,
+        date: DateTime(2026, 12, 1),
+        category: IncomeCategory.salary,
+      ),
     );
-    financeService.expenseService.addExpense(
-      title: 'Shoes',
-      amount: 10.5,
-      date: DateTime(2026, 12, 4),
-      expenseType: ExpenseCategory.shopping,
+    financeService.transactionService.addTransaction(
+      Expense(
+        title: 'Shoes',
+        amount: 10.5,
+        date: DateTime(2026, 12, 4),
+        category: ExpenseCategory.shopping,
+      ),
     );
 
     expect(financeService.getMonthlyBalance(year: 2026, month: 12), 289.5);
@@ -55,15 +64,15 @@ void main() {
     final financeService = FinanceService();
 
     financeService.budgetService.addBudget(
-      year: 2026,
-      month: 12,
-      limitAmount: 150,
+      Budget(year: 2026, month: 12, limitAmount: 150),
     );
-    financeService.expenseService.addExpense(
-      title: 'Movie',
-      amount: 3,
-      date: DateTime(2026, 12, 4),
-      expenseType: ExpenseCategory.entertainment,
+    financeService.transactionService.addTransaction(
+      Expense(
+        title: 'Movie',
+        amount: 3,
+        date: DateTime(2026, 12, 4),
+        category: ExpenseCategory.entertainment,
+      ),
     );
 
     expect(financeService.getBudgetRemaining(year: 2026, month: 12), 147);
@@ -74,11 +83,13 @@ void main() {
     final financeService = FinanceService();
 
     expect(
-      () => financeService.incomeService.addIncome(
-        title: 'Salary',
-        amount: 0,
-        date: DateTime(2026, 12, 1),
-        incomeType: IncomeCategory.salary,
+      () => financeService.transactionService.addTransaction(
+        Income(
+          title: 'Salary',
+          amount: 0,
+          date: DateTime(2026, 12, 1),
+          category: IncomeCategory.salary,
+        ),
       ),
       throwsException,
     );
@@ -88,11 +99,13 @@ void main() {
     final financeService = FinanceService();
 
     expect(
-      () => financeService.expenseService.addExpense(
-        title: 'Snack',
-        amount: -2,
-        date: DateTime(2026, 12, 5),
-        expenseType: ExpenseCategory.food,
+      () => financeService.transactionService.addTransaction(
+        Expense(
+          title: 'Snack',
+          amount: -2,
+          date: DateTime(2026, 12, 5),
+          category: ExpenseCategory.food,
+        ),
       ),
       throwsException,
     );
@@ -102,11 +115,13 @@ void main() {
     final financeService = FinanceService();
 
     expect(
-      () => financeService.expenseService.addExpense(
-        title: '',
-        amount: 10,
-        date: DateTime(2026, 12, 5),
-        expenseType: ExpenseCategory.food,
+      () => financeService.transactionService.addTransaction(
+        Expense(
+          title: '',
+          amount: 10,
+          date: DateTime(2026, 12, 5),
+          category: ExpenseCategory.food,
+        ),
       ),
       throwsException,
     );
@@ -116,16 +131,12 @@ void main() {
     final financeService = FinanceService();
 
     financeService.budgetService.addBudget(
-      year: 2026,
-      month: 12,
-      limitAmount: 150,
+      Budget(year: 2026, month: 12, limitAmount: 150),
     );
 
     expect(
       () => financeService.budgetService.addBudget(
-        year: 2026,
-        month: 12,
-        limitAmount: 200,
+        Budget(year: 2026, month: 12, limitAmount: 200),
       ),
       throwsException,
     );
@@ -141,17 +152,21 @@ void main() {
   test('counts only expenses in the selected month', () {
     final financeService = FinanceService();
 
-    financeService.expenseService.addExpense(
-      title: 'Transportation',
-      amount: 3,
-      date: DateTime(2026, 11, 30),
-      expenseType: ExpenseCategory.transportation,
+    financeService.transactionService.addTransaction(
+      Expense(
+        title: 'Transportation',
+        amount: 3,
+        date: DateTime(2026, 11, 30),
+        category: ExpenseCategory.transportation,
+      ),
     );
-    financeService.expenseService.addExpense(
-      title: 'Lunch',
-      amount: 1.5,
-      date: DateTime(2026, 12, 1),
-      expenseType: ExpenseCategory.food,
+    financeService.transactionService.addTransaction(
+      Expense(
+        title: 'Lunch',
+        amount: 1.5,
+        date: DateTime(2026, 12, 1),
+        category: ExpenseCategory.food,
+      ),
     );
 
     expect(financeService.totalExpense(year: 2026, month: 11), 3);
@@ -161,15 +176,15 @@ void main() {
     final financeService = FinanceService();
 
     financeService.budgetService.addBudget(
-      year: 2026,
-      month: 12,
-      limitAmount: 150,
+      Budget(year: 2026, month: 12, limitAmount: 150),
     );
-    financeService.expenseService.addExpense(
-      title: 'Laptop',
-      amount: 150,
-      date: DateTime(2026, 12, 30),
-      expenseType: ExpenseCategory.other,
+    financeService.transactionService.addTransaction(
+      Expense(
+        title: 'Laptop',
+        amount: 150,
+        date: DateTime(2026, 12, 30),
+        category: ExpenseCategory.other,
+      ),
     );
 
     expect(financeService.isBudgetExceeded(year: 2026, month: 12), false);
@@ -179,17 +194,106 @@ void main() {
     final financeService = FinanceService();
 
     financeService.budgetService.addBudget(
-      year: 2026,
-      month: 12,
-      limitAmount: 100,
+      Budget(year: 2026, month: 12, limitAmount: 100),
     );
-    financeService.expenseService.addExpense(
-      title: 'Trip (Siem Reap)',
-      amount: 150,
-      date: DateTime(2026, 12, 30),
-      expenseType: ExpenseCategory.other,
+    financeService.transactionService.addTransaction(
+      Expense(
+        title: 'Trip (Siem Reap)',
+        amount: 150,
+        date: DateTime(2026, 12, 30),
+        category: ExpenseCategory.other,
+      ),
     );
 
     expect(financeService.isBudgetExceeded(year: 2026, month: 12), true);
+  });
+
+  test('rejects adding a transaction with a duplicate id', () {
+    final financeService = FinanceService();
+
+    financeService.transactionService.addTransaction(
+      Income(
+        id: 'tx-1',
+        title: 'Salary',
+        amount: 300,
+        date: DateTime(2026, 12, 1),
+        category: IncomeCategory.salary,
+      ),
+    );
+
+    expect(
+      () => financeService.transactionService.addTransaction(
+        Income(
+          id: 'tx-1',
+          title: 'Bonus',
+          amount: 100,
+          date: DateTime(2026, 12, 2),
+          category: IncomeCategory.other,
+        ),
+      ),
+      throwsException,
+    );
+  });
+
+  test('updates an existing transaction with the same type', () {
+    final financeService = FinanceService();
+
+    financeService.transactionService.addTransaction(
+      Expense(
+        id: 'tx-2',
+        title: 'Lunch',
+        amount: 5,
+        date: DateTime(2026, 12, 6),
+        category: ExpenseCategory.food,
+      ),
+    );
+
+    financeService.transactionService.updateTransaction(
+      Expense(
+        id: 'tx-2',
+        title: 'Dinner',
+        amount: 12.5,
+        date: DateTime(2026, 12, 6),
+        category: ExpenseCategory.food,
+      ),
+    );
+
+    final updated = financeService.transactionService.expenses.first;
+    expect(updated.id, 'tx-2');
+    expect(updated.title, 'Dinner');
+    expect(updated.amount, 12.5);
+  });
+
+  test('rejects changing transaction type on update', () {
+    final financeService = FinanceService();
+
+    financeService.transactionService.addTransaction(
+      Income(
+        id: 'tx-3',
+        title: 'Salary',
+        amount: 300,
+        date: DateTime(2026, 12, 1),
+        category: IncomeCategory.salary,
+      ),
+    );
+
+    expect(
+      () => financeService.transactionService.updateTransaction(
+        Expense(
+          id: 'tx-3',
+          title: 'Rent',
+          amount: 200,
+          date: DateTime(2026, 12, 1),
+          category: ExpenseCategory.rent,
+        ),
+      ),
+      throwsException,
+    );
+  });
+
+  test('throws an exception when getting a budget that does not exist', () {
+    final financeService = FinanceService();
+
+    expect(() => financeService.getBudget(2026, 12), throwsException);
   });
 }
