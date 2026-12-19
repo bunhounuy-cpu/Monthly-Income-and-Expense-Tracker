@@ -1,4 +1,4 @@
-import 'package:Monthly_Income_and_Expense_Tracker/model/transaction.dart';
+import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
 
 enum ExpenseCategory {
   food,

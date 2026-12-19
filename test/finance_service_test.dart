@@ -1,7 +1,7 @@
-import 'package:Monthly_Income_and_Expense_Tracker/model/budget.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/model/expense.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/model/income.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/service/finance_service.dart';
+import 'package:monthly_income_and_expense_tracker/model/budget.dart';
+import 'package:monthly_income_and_expense_tracker/model/expense.dart';
+import 'package:monthly_income_and_expense_tracker/model/income.dart';
+import 'package:monthly_income_and_expense_tracker/service/finance_service.dart';
 import 'package:test/test.dart';
 
 void main() {

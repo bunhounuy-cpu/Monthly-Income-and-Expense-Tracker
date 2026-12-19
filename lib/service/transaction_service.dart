@@ -1,6 +1,6 @@
-import 'package:Monthly_Income_and_Expense_Tracker/model/expense.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/model/income.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/model/transaction.dart';
+import 'package:monthly_income_and_expense_tracker/model/expense.dart';
+import 'package:monthly_income_and_expense_tracker/model/income.dart';
+import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
 
 class TransactionService {
   final List<Transaction> _transactions = [];

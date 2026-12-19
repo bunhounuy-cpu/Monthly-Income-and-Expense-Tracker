@@ -1,8 +1,8 @@
-import 'package:Monthly_Income_and_Expense_Tracker/model/budget.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/model/expense.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/model/income.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/service/budget_service.dart';
-import 'package:Monthly_Income_and_Expense_Tracker/service/transaction_service.dart';
+import 'package:monthly_income_and_expense_tracker/model/budget.dart';
+import 'package:monthly_income_and_expense_tracker/model/expense.dart';
+import 'package:monthly_income_and_expense_tracker/service/transaction_service.dart';
+import 'package:monthly_income_and_expense_tracker/model/income.dart';
+import 'package:monthly_income_and_expense_tracker/service/budget_service.dart';
 
 class FinanceService {
   final TransactionService transactionService = TransactionService();

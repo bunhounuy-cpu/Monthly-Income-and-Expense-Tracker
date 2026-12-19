@@ -1,4 +1,4 @@
-import 'package:Monthly_Income_and_Expense_Tracker/model/budget.dart';
+import 'package:monthly_income_and_expense_tracker/model/budget.dart';
 
 class BudgetService {
   final List<Budget> _budgets = [];
