@@ -1,14 +1,14 @@
 import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
 
 enum ExpenseCategory {
-  food,
-  rent,
-  transportation,
-  shopping,
-  education,
-  bills,
-  entertainment,
-  other,
+  FOOD,
+  RENT,
+  TRANSPORTATION,
+  SHOPPING,
+  EDUCATION,
+  BILLS,
+  ENTERTAINMENT,
+  OTHER,
 }
 
 class Expense extends Transaction {

@@ -33,6 +33,21 @@ class FinanceService {
     return monthlyExpenses;
   }
 
+  List<Expense> getTodayExpenses() {
+    final now = DateTime.now();
+    List<Expense> todayExpenses = [];
+
+    for (final expense in transactionService.expenses) {
+      if (expense.date.year == now.year &&
+          expense.date.month == now.month &&
+          expense.date.day == now.day) {
+        todayExpenses.add(expense);
+      }
+    }
+
+    return todayExpenses;
+  }
+
   // calculate total income
   double totalIncome({required int year, required int month}) {
     double total = 0;

@@ -1,6 +1,6 @@
 import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
 
-enum IncomeCategory { allowance, salary, freelance, business, other }
+enum IncomeCategory { ALLOWANCE, SALARY, FREELANCE, BUSINESS, OTHER }
 
 class Income extends Transaction {
   final IncomeCategory category;

@@ -6,19 +6,17 @@ class TransactionCard extends StatelessWidget {
   const TransactionCard({
     super.key,
     required this.title,
-    this.subtitle,
     required this.amount,
     required this.type,
   });
 
   final String title;
-  final String? subtitle;
   final double amount;
   final TransactionType type;
 
   Color get color => type == TransactionType.income ? Colors.green : Colors.red;
 
-  String get formattedAmount => type == TransactionType.income
+  String get _amount => type == TransactionType.income
       ? '+${amount.toString()} \$'
       : '-${amount.toString()} \$';
 
@@ -26,6 +24,7 @@ class TransactionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       tileColor: Colors.white,
+      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       leading: Container(
         width: 4,
         height: 40,
@@ -36,19 +35,9 @@ class TransactionCard extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
-      subtitle: subtitle != null
-          ? Text(subtitle!, style: const TextStyle(color: Colors.grey))
-          : null,
-      trailing: Text(
-        formattedAmount,
-        style: TextStyle(
-          color: color,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+      trailing: Text(_amount, style: TextStyle(color: color)),
     );
   }
 }

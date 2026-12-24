@@ -13,7 +13,7 @@ void main() {
         title: 'Monthly allowance',
         amount: 200,
         date: DateTime(2026, 12, 3),
-        category: IncomeCategory.allowance,
+        category: IncomeCategory.ALLOWANCE,
       ),
     );
 
@@ -29,7 +29,7 @@ void main() {
         title: 'Lunch',
         amount: 1.25,
         date: DateTime(2026, 12, 6),
-        category: ExpenseCategory.food,
+        category: ExpenseCategory.FOOD,
       ),
     );
 
@@ -45,7 +45,7 @@ void main() {
         title: 'Salary',
         amount: 300,
         date: DateTime(2026, 12, 1),
-        category: IncomeCategory.salary,
+        category: IncomeCategory.SALARY,
       ),
     );
     financeService.transactionService.addTransaction(
@@ -53,7 +53,7 @@ void main() {
         title: 'Shoes',
         amount: 10.5,
         date: DateTime(2026, 12, 4),
-        category: ExpenseCategory.shopping,
+        category: ExpenseCategory.SHOPPING,
       ),
     );
 
@@ -71,7 +71,7 @@ void main() {
         title: 'Movie',
         amount: 3,
         date: DateTime(2026, 12, 4),
-        category: ExpenseCategory.entertainment,
+        category: ExpenseCategory.ENTERTAINMENT,
       ),
     );
 
@@ -88,7 +88,7 @@ void main() {
           title: 'Salary',
           amount: 0,
           date: DateTime(2026, 12, 1),
-          category: IncomeCategory.salary,
+          category: IncomeCategory.SALARY,
         ),
       ),
       throwsException,
@@ -104,7 +104,7 @@ void main() {
           title: 'Snack',
           amount: -2,
           date: DateTime(2026, 12, 5),
-          category: ExpenseCategory.food,
+          category: ExpenseCategory.FOOD,
         ),
       ),
       throwsException,
@@ -120,7 +120,7 @@ void main() {
           title: '',
           amount: 10,
           date: DateTime(2026, 12, 5),
-          category: ExpenseCategory.food,
+          category: ExpenseCategory.FOOD,
         ),
       ),
       throwsException,
@@ -157,7 +157,7 @@ void main() {
         title: 'Transportation',
         amount: 3,
         date: DateTime(2026, 11, 30),
-        category: ExpenseCategory.transportation,
+        category: ExpenseCategory.TRANSPORTATION,
       ),
     );
     financeService.transactionService.addTransaction(
@@ -165,7 +165,7 @@ void main() {
         title: 'Lunch',
         amount: 1.5,
         date: DateTime(2026, 12, 1),
-        category: ExpenseCategory.food,
+        category: ExpenseCategory.FOOD,
       ),
     );
 
@@ -183,7 +183,7 @@ void main() {
         title: 'Laptop',
         amount: 150,
         date: DateTime(2026, 12, 30),
-        category: ExpenseCategory.other,
+        category: ExpenseCategory.OTHER,
       ),
     );
 
@@ -201,7 +201,7 @@ void main() {
         title: 'Trip (Siem Reap)',
         amount: 150,
         date: DateTime(2026, 12, 30),
-        category: ExpenseCategory.other,
+        category: ExpenseCategory.OTHER,
       ),
     );
 
@@ -217,7 +217,7 @@ void main() {
         title: 'Salary',
         amount: 300,
         date: DateTime(2026, 12, 1),
-        category: IncomeCategory.salary,
+        category: IncomeCategory.SALARY,
       ),
     );
 
@@ -228,7 +228,7 @@ void main() {
           title: 'Bonus',
           amount: 100,
           date: DateTime(2026, 12, 2),
-          category: IncomeCategory.other,
+          category: IncomeCategory.OTHER,
         ),
       ),
       throwsException,
@@ -244,7 +244,7 @@ void main() {
         title: 'Lunch',
         amount: 5,
         date: DateTime(2026, 12, 6),
-        category: ExpenseCategory.food,
+        category: ExpenseCategory.FOOD,
       ),
     );
 
@@ -254,7 +254,7 @@ void main() {
         title: 'Dinner',
         amount: 12.5,
         date: DateTime(2026, 12, 6),
-        category: ExpenseCategory.food,
+        category: ExpenseCategory.FOOD,
       ),
     );
 
@@ -273,7 +273,7 @@ void main() {
         title: 'Salary',
         amount: 300,
         date: DateTime(2026, 12, 1),
-        category: IncomeCategory.salary,
+        category: IncomeCategory.SALARY,
       ),
     );
 
@@ -284,7 +284,7 @@ void main() {
           title: 'Rent',
           amount: 200,
           date: DateTime(2026, 12, 1),
-          category: ExpenseCategory.rent,
+          category: ExpenseCategory.RENT,
         ),
       ),
       throwsException,
