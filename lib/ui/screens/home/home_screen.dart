@@ -122,7 +122,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             )
-          else BudgetCard(
+          else
+            BudgetCard(
               remaining: widget.financeService.getBudgetRemaining(
                 year: curMonth.year,
                 month: curMonth.month,
@@ -146,11 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.only(bottom: 16),
                     children: [
                       for (final expense in todayExpenses) ...[
-                        TransactionCard(
-                          title: expense.title,
-                          amount: expense.amount,
-                          type: TransactionType.expense,
-                        ),
+                        TransactionCard(transaction: expense),
                         const SizedBox(height: 15),
                       ],
                     ],
