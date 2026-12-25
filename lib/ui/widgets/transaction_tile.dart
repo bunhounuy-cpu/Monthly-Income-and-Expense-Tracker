@@ -18,16 +18,18 @@ class TransactionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      tileColor: Colors.white,
-      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      leading: Container(width: 4, decoration: BoxDecoration(color: color)),
-      title: Text(transaction.title, style: TextStyle(fontSize: 16)),
-      subtitle: Text(
-        '${transaction.date.day}/${transaction.date.month}/${transaction.date.year}',
-        style: TextStyle(fontSize: 12),
+    return Material(
+      color: Colors.white,
+      child: ListTile(
+        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        leading: Container(width: 4, decoration: BoxDecoration(color: color)),
+        title: Text(transaction.title, style: TextStyle(fontSize: 16)),
+        subtitle: Text(
+          '${transaction.date.day}/${transaction.date.month}/${transaction.date.year}',
+          style: TextStyle(fontSize: 12),
+        ),
+        trailing: Text(amount, style: TextStyle(color: color)),
       ),
-      trailing: Text(amount, style: TextStyle(color: color)),
     );
   }
 }

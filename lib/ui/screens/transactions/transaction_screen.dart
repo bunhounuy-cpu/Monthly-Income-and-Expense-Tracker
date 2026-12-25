@@ -3,6 +3,7 @@ import 'package:monthly_income_and_expense_tracker/model/expense.dart';
 import 'package:monthly_income_and_expense_tracker/model/income.dart';
 import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
 import 'package:monthly_income_and_expense_tracker/service/finance_service.dart';
+import 'package:monthly_income_and_expense_tracker/ui/screens/transactions/form/transaction_form.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/add_transaction_button.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/month_card.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/transaction_tile.dart';
@@ -30,14 +31,18 @@ class _TransactionScreenState extends State<TransactionScreen> {
   DateTime curMonth = DateTime(DateTime.now().year, DateTime.now().month);
   TransactionFilter filter = TransactionFilter.allTransaction;
 
-  List<Transaction> get allTransactions =>
-      widget.financeService.transactionService.transactions;
+  List<Transaction> get allTransactions => widget.financeService
+      .getMonthlyTransactions(year: curMonth.year, month: curMonth.month);
 
-  List<Expense> get allExpenses =>
-      widget.financeService.transactionService.expenses;
+  List<Expense> get allExpenses => widget.financeService.getMonthlyExpenses(
+    year: curMonth.year,
+    month: curMonth.month,
+  );
 
-  List<Income> get allIncomes =>
-      widget.financeService.transactionService.incomes;
+  List<Income> get allIncomes => widget.financeService.getMonthlyIncomes(
+    year: curMonth.year,
+    month: curMonth.month,
+  );
 
   List<Transaction> get content {
     final List<Transaction> result = switch (filter) {
@@ -46,13 +51,20 @@ class _TransactionScreenState extends State<TransactionScreen> {
       TransactionFilter.expense => allExpenses,
     };
 
-    return result;
+    return result.reversed.toList();
   }
 
-  void onAddTransaction(TransactionType type) {
-    final label = type == TransactionType.income ? 'Income' : 'Expense';
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('Add $label pressed')));
+  void onCreateTransaction(TransactionType type) async {
+    final result = await showModalBottomSheet<Transaction>(
+      context: context,
+      builder: (_) => TransactionForm(type: type),
+    );
+
+    if (result == null) return;
+
+    setState(() {
+      widget.financeService.transactionService.addTransaction(result);
+    });
   }
 
   @override
@@ -74,14 +86,14 @@ class _TransactionScreenState extends State<TransactionScreen> {
               Expanded(
                 child: AddTransactionButton(
                   type: TransactionType.income,
-                  onPressed: () => onAddTransaction(TransactionType.income),
+                  onPressed: () => onCreateTransaction(TransactionType.income),
                 ),
               ),
               SizedBox(width: 14),
               Expanded(
                 child: AddTransactionButton(
                   type: TransactionType.expense,
-                  onPressed: () => onAddTransaction(TransactionType.expense),
+                  onPressed: () => onCreateTransaction(TransactionType.expense),
                 ),
               ),
             ],

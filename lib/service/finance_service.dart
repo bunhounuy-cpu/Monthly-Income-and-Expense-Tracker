@@ -1,5 +1,6 @@
 import 'package:monthly_income_and_expense_tracker/model/budget.dart';
 import 'package:monthly_income_and_expense_tracker/model/expense.dart';
+import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
 import 'package:monthly_income_and_expense_tracker/service/transaction_service.dart';
 import 'package:monthly_income_and_expense_tracker/model/income.dart';
 import 'package:monthly_income_and_expense_tracker/service/budget_service.dart';
@@ -7,6 +8,21 @@ import 'package:monthly_income_and_expense_tracker/service/budget_service.dart';
 class FinanceService {
   final TransactionService transactionService = TransactionService();
   final BudgetService budgetService = BudgetService();
+
+  List<Transaction> getMonthlyTransactions({
+    required int year,
+    required int month,
+  }) {
+    List<Transaction> monthlyTransactions = [];
+
+    for (final transaction in transactionService.transactions) {
+      if (transaction.date.year == year && transaction.date.month == month) {
+        monthlyTransactions.add(transaction);
+      }
+    }
+
+    return monthlyTransactions;
+  }
 
   // get all incomes for specific month
   List<Income> getMonthlyIncomes({required int year, required int month}) {

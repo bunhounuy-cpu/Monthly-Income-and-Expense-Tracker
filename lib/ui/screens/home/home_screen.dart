@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:monthly_income_and_expense_tracker/model/budget.dart';
 import 'package:monthly_income_and_expense_tracker/model/expense.dart';
 import 'package:monthly_income_and_expense_tracker/service/finance_service.dart';
-import 'package:monthly_income_and_expense_tracker/ui/screens/form/budget_form.dart';
-import 'package:monthly_income_and_expense_tracker/ui/widgets/budget_card.dart';
+import 'package:monthly_income_and_expense_tracker/ui/screens/budget/form/budget_form.dart';
+import 'package:monthly_income_and_expense_tracker/ui/screens/budget/budget_card.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/month_card.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/total_amount_card.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/transaction_tile.dart';
@@ -79,6 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           MonthCard(
             curMonth: curMonth,
