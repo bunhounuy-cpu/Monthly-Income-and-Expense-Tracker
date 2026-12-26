@@ -294,6 +294,9 @@ void main() {
   test('throws an exception when getting a budget that does not exist', () {
     final financeService = FinanceService();
 
-    expect(() => financeService.getBudget(2026, 12), throwsException);
+    expect(
+      () => financeService.getBudget(year: 2026, month: 12),
+      throwsException,
+    );
   });
 }

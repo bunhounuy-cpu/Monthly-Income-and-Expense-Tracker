@@ -98,14 +98,14 @@ class FinanceService {
 
   // get remaining budget (budgetLimit - totalExpense)
   double getBudgetRemaining({required int year, required int month}) {
-    Budget budget = getBudget(year, month);
+    Budget budget = getBudget(year: year, month: month);
     double expenses = totalExpense(year: year, month: month);
 
     return budget.limitAmount - expenses;
   }
 
   // find budget for specific month
-  Budget getBudget(int year, int month) {
+  Budget getBudget({required int year, required int month}) {
     for (final budget in budgetService.budgets) {
       if (budget.year == year && budget.month == month) {
         return budget;
