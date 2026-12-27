@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 
 enum Month {
   jan('January'),
@@ -45,16 +46,17 @@ class MonthCard extends StatelessWidget {
     return Container(
       height: 50,
       decoration: BoxDecoration(
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.black),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: [
           IconButton(
             onPressed: previousMonth,
-            icon: const Icon(
+            icon: Icon(
               Icons.chevron_left_rounded,
-              color: Colors.grey,
+              color: AppColors.textSecondary,
               size: 24,
             ),
           ),
@@ -62,14 +64,18 @@ class MonthCard extends StatelessWidget {
             child: Text(
               curMonthYear,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.black, fontSize: 15),
+              style: TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: AppTexts.body,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
           IconButton(
             onPressed: nextMonth,
-            icon: const Icon(
+            icon: Icon(
               Icons.chevron_right_rounded,
-              color: Colors.grey,
+              color: AppColors.textSecondary,
               size: 24,
             ),
           ),

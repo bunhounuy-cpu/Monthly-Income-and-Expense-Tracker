@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/transaction_tile.dart';
 
 class AddTransactionButton extends StatelessWidget {
@@ -13,7 +14,8 @@ class AddTransactionButton extends StatelessWidget {
 
   String get label => type == TransactionType.income ? 'Income' : 'Expense';
 
-  Color get color => type == TransactionType.income ? Colors.green : Colors.red;
+  Color get color =>
+      type == TransactionType.income ? AppColors.income : AppColors.expense;
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +24,10 @@ class AddTransactionButton extends StatelessWidget {
       child: ElevatedButton.icon(
         onPressed: onPressed,
         icon: Icon(Icons.add, size: 20),
-        label: Text(label, style: TextStyle(fontSize: 15)),
+        label: Text(label, style: TextStyle(fontSize: AppTexts.body)),
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 
 class CategorySpendingRow extends StatelessWidget {
   const CategorySpendingRow({
@@ -28,7 +29,10 @@ class CategorySpendingRow extends StatelessWidget {
               category,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 15),
+              style: TextStyle(
+                fontSize: AppTexts.body,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
           SizedBox(width: 8),
@@ -36,7 +40,7 @@ class CategorySpendingRow extends StatelessWidget {
             child: Container(
               height: 26,
               decoration: BoxDecoration(
-                color: Color(0xFFEAECEF),
+                color: AppColors.border,
                 borderRadius: BorderRadius.circular(13),
               ),
               child: Stack(
@@ -48,7 +52,7 @@ class CategorySpendingRow extends StatelessWidget {
                       widthFactor: clampedPercentage,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Color(0xFF6C4CE6),
+                          color: AppColors.teal,
                           borderRadius: BorderRadius.circular(13),
                         ),
                       ),
@@ -59,8 +63,9 @@ class CategorySpendingRow extends StatelessWidget {
                     child: Text(
                       '$percentRounded%',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: AppTexts.small,
                         fontWeight: FontWeight.w500,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ),
@@ -74,7 +79,11 @@ class CategorySpendingRow extends StatelessWidget {
             child: Text(
               '\$${amount.toStringAsFixed(2)}',
               textAlign: TextAlign.right,
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: AppTexts.body,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
         ],

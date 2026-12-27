@@ -5,7 +5,8 @@ import 'package:monthly_income_and_expense_tracker/service/finance_service.dart'
 import 'package:monthly_income_and_expense_tracker/ui/screens/budget/form/budget_form.dart';
 import 'package:monthly_income_and_expense_tracker/ui/screens/budget/budget_card.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/month_card.dart';
-import 'package:monthly_income_and_expense_tracker/ui/widgets/total_amount_card.dart';
+import 'package:monthly_income_and_expense_tracker/ui/screens/home/total_amount_card.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/transaction_tile.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -113,13 +114,16 @@ class _HomeScreenState extends State<HomeScreen> {
               child: OutlinedButton(
                 onPressed: setBudget,
                 style: OutlinedButton.styleFrom(
+                  backgroundColor: AppColors.surface,
+                  foregroundColor: AppColors.textPrimary,
+                  side: BorderSide(color: AppColors.border),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Set Monthly Budget',
-                  style: TextStyle(fontSize: 17),
+                  style: TextStyle(fontSize: AppTexts.body),
                 ),
               ),
             )
@@ -133,15 +137,25 @@ class _HomeScreenState extends State<HomeScreen> {
               onEdit: setBudget,
               onDelete: () => deleteBudget(currentBudget!.id),
             ),
-          const SizedBox(height: 26),
-          const Text('Today expenses', style: TextStyle(fontSize: 18)),
-          const SizedBox(height: 12),
+          SizedBox(height: 26),
+          Text(
+            'Today expenses',
+            style: TextStyle(
+              fontSize: AppTexts.normal,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          SizedBox(height: 12),
           Expanded(
             child: todayExpenses.isEmpty
                 ? Center(
                     child: Text(
                       'No expenses today',
-                      style: TextStyle(color: Colors.grey),
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: AppTexts.body,
+                      ),
                     ),
                   )
                 : ListView(

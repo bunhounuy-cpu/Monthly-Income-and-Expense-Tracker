@@ -4,7 +4,8 @@ import 'package:monthly_income_and_expense_tracker/model/income.dart';
 import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
 import 'package:monthly_income_and_expense_tracker/service/finance_service.dart';
 import 'package:monthly_income_and_expense_tracker/ui/screens/transactions/form/transaction_form.dart';
-import 'package:monthly_income_and_expense_tracker/ui/widgets/add_transaction_button.dart';
+import 'package:monthly_income_and_expense_tracker/ui/screens/transactions/button/add_transaction_button.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/month_card.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/transaction_tile.dart';
 
@@ -102,9 +103,16 @@ class _TransactionScreenState extends State<TransactionScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(filter.label, style: TextStyle(fontSize: 18)),
+              Text(
+                filter.label,
+                style: TextStyle(
+                  fontSize: AppTexts.normal,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
+              ),
               PopupMenuButton<TransactionFilter>(
-                icon: Icon(Icons.filter_list),
+                icon: Icon(Icons.filter_list, color: AppColors.textPrimary),
                 onSelected: (selected) {
                   setState(() => filter = selected);
                 },
@@ -121,7 +129,10 @@ class _TransactionScreenState extends State<TransactionScreen> {
                 ? Center(
                     child: Text(
                       'No transactions',
-                      style: TextStyle(color: Colors.grey),
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: AppTexts.body,
+                      ),
                     ),
                   )
                 : ListView(

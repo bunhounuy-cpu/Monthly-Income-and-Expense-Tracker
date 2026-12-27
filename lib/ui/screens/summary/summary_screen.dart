@@ -3,6 +3,7 @@ import 'package:monthly_income_and_expense_tracker/model/budget.dart';
 import 'package:monthly_income_and_expense_tracker/model/expense.dart';
 import 'package:monthly_income_and_expense_tracker/service/finance_service.dart';
 import 'package:monthly_income_and_expense_tracker/ui/screens/summary/category_spending_row.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/month_card.dart';
 
 class SummaryScreen extends StatefulWidget {
@@ -32,7 +33,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
     month: curMonth.month,
   );
 
-  Budget? get budget => widget.financeService.getBudget(
+  Budget? get budget => widget.financeService.getMonthlyBudget(
     year: curMonth.year,
     month: curMonth.month,
   );
@@ -56,10 +57,20 @@ class _SummaryScreenState extends State<SummaryScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontSize: 16)),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: AppTexts.body,
+              color: AppColors.textSecondary,
+            ),
+          ),
           Text(
             value,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              fontSize: AppTexts.body,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
           ),
         ],
       ),
@@ -84,18 +95,22 @@ class _SummaryScreenState extends State<SummaryScreen> {
             width: double.infinity,
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.surface,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.black),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
                 Text(
                   'Monthly Summary',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: AppTexts.normal,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
                 SizedBox(height: 8),
-                Divider(),
+                Divider(color: AppColors.border),
                 summaryRow('Total Income', '$totalIncome \$'),
                 summaryRow('Total Expense', '$totalExpense \$'),
                 summaryRow('Balance', '$balance \$'),
@@ -109,7 +124,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
           SizedBox(height: 24),
           Text(
             'Spending by Category',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: AppTexts.normal,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
           SizedBox(height: 12),
           Expanded(

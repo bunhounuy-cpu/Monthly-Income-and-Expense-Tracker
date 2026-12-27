@@ -115,6 +115,16 @@ class FinanceService {
     throw Exception('No budget has been set for $year-$month.');
   }
 
+  Budget? getMonthlyBudget({required int year, required int month}) {
+    for (final budget in budgetService.budgets) {
+      if (budget.year == year && budget.month == month) {
+        return budget;
+      }
+    }
+
+    return null;
+  }
+
   //check if budget is exceeded
   bool isBudgetExceeded({required int year, required int month}) {
     double remaining = getBudgetRemaining(year: year, month: month);

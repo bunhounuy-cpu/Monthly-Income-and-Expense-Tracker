@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:monthly_income_and_expense_tracker/model/income.dart';
 import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 
 enum TransactionType { income, expense }
 
@@ -11,7 +12,7 @@ class TransactionCard extends StatelessWidget {
 
   bool get isIncome => transaction is Income;
 
-  Color get color => isIncome ? Colors.green : Colors.red;
+  Color get color => isIncome ? AppColors.income : AppColors.expense;
 
   String get amount =>
       isIncome ? '+${transaction.amount} \$' : '-${transaction.amount} \$';
@@ -19,16 +20,33 @@ class TransactionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: AppColors.surface,
       child: ListTile(
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         leading: Container(width: 4, decoration: BoxDecoration(color: color)),
-        title: Text(transaction.title, style: TextStyle(fontSize: 16)),
+        title: Text(
+          transaction.title,
+          style: TextStyle(
+            fontSize: AppTexts.body,
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
         subtitle: Text(
           '${transaction.date.day}/${transaction.date.month}/${transaction.date.year}',
-          style: TextStyle(fontSize: 12),
+          style: TextStyle(
+            fontSize: AppTexts.small,
+            color: AppColors.textSecondary,
+          ),
         ),
-        trailing: Text(amount, style: TextStyle(color: color)),
+        trailing: Text(
+          amount,
+          style: TextStyle(
+            color: color,
+            fontSize: AppTexts.body,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       ),
     );
   }

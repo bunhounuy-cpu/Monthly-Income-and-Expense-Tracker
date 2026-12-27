@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 
 enum CardType { income, expense }
 
@@ -13,12 +14,13 @@ class TotalAmountCard extends StatelessWidget {
 
   String get _amount => amount.toString();
 
-  Color get color => type == CardType.income ? Colors.green : Colors.red;
+  Color get color =>
+      type == CardType.income ? AppColors.income : AppColors.expense;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: color,
@@ -29,18 +31,18 @@ class TotalAmountCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
+            style: TextStyle(
+              color: AppColors.surface,
+              fontSize: AppTexts.body,
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Text(
             '$_amount \$',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 22,
+            style: TextStyle(
+              color: AppColors.surface,
+              fontSize: AppTexts.large,
               fontWeight: FontWeight.bold,
             ),
           ),

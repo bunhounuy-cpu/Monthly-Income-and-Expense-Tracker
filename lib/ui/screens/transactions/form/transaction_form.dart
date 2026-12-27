@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:monthly_income_and_expense_tracker/model/expense.dart';
 import 'package:monthly_income_and_expense_tracker/model/income.dart';
 import 'package:monthly_income_and_expense_tracker/model/transaction.dart';
+import 'package:monthly_income_and_expense_tracker/ui/theme/theme.dart';
 import 'package:monthly_income_and_expense_tracker/ui/widgets/transaction_tile.dart';
 
 class TransactionForm extends StatefulWidget {
@@ -114,11 +115,15 @@ class _TransactionFormState extends State<TransactionForm> {
             Center(
               child: Text(
                 formTitle,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  fontSize: AppTexts.normal,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
               ),
             ),
             SizedBox(height: 8),
-            Divider(),
+            Divider(color: AppColors.border),
             TextFormField(
               controller: titleController,
               decoration: InputDecoration(labelText: 'Title'),
@@ -134,11 +139,17 @@ class _TransactionFormState extends State<TransactionForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Date: $date', style: TextStyle(fontSize: 16)),
+                Text(
+                  'Date: $date',
+                  style: TextStyle(
+                    fontSize: AppTexts.body,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
                 TextButton(onPressed: pickDate, child: Text('Pick Date')),
               ],
             ),
-            Divider(height: 1, color: Colors.grey),
+            Divider(height: 1, color: AppColors.border),
             SizedBox(height: 8),
             isIncome
                 ? DropdownButton<IncomeCategory>(
