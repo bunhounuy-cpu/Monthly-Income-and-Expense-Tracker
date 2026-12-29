@@ -172,95 +172,15 @@ void main() {
     expect(financeService.totalExpense(year: 2026, month: 11), 3);
   });
 
-  test('rejects adding a transaction with a duplicate id', () {
-    final financeService = FinanceService();
+  test(
+    'throws an exception when getting remaining budget that does not exist',
+    () {
+      final financeService = FinanceService();
 
-    financeService.transactionService.addTransaction(
-      Income(
-        id: 'tx-1',
-        title: 'Salary',
-        amount: 300,
-        date: DateTime(2026, 12, 1),
-        category: IncomeCategory.SALARY,
-      ),
-    );
-
-    expect(
-      () => financeService.transactionService.addTransaction(
-        Income(
-          id: 'tx-1',
-          title: 'Bonus',
-          amount: 100,
-          date: DateTime(2026, 12, 2),
-          category: IncomeCategory.OTHER,
-        ),
-      ),
-      throwsException,
-    );
-  });
-
-  test('updates an existing transaction with the same type', () {
-    final financeService = FinanceService();
-
-    financeService.transactionService.addTransaction(
-      Expense(
-        id: 'tx-2',
-        title: 'Lunch',
-        amount: 5,
-        date: DateTime(2026, 12, 6),
-        category: ExpenseCategory.FOOD,
-      ),
-    );
-
-    financeService.transactionService.updateTransaction(
-      Expense(
-        id: 'tx-2',
-        title: 'Dinner',
-        amount: 12.5,
-        date: DateTime(2026, 12, 6),
-        category: ExpenseCategory.FOOD,
-      ),
-    );
-
-    final updated = financeService.transactionService.expenses.first;
-    expect(updated.id, 'tx-2');
-    expect(updated.title, 'Dinner');
-    expect(updated.amount, 12.5);
-  });
-
-  test('rejects changing transaction type on update', () {
-    final financeService = FinanceService();
-
-    financeService.transactionService.addTransaction(
-      Income(
-        id: 'tx-3',
-        title: 'Salary',
-        amount: 300,
-        date: DateTime(2026, 12, 1),
-        category: IncomeCategory.SALARY,
-      ),
-    );
-
-    expect(
-      () => financeService.transactionService.updateTransaction(
-        Expense(
-          id: 'tx-3',
-          title: 'Rent',
-          amount: 200,
-          date: DateTime(2026, 12, 1),
-          category: ExpenseCategory.RENT,
-        ),
-      ),
-      throwsException,
-    );
-  });
-
-  test('throws an exception when getting a budget that does not exist', () {
-    final financeService = FinanceService();
-
-    expect(
-      () => financeService.getBudget(year: 2026, month: 12),
-      throwsException,
-    );
-  });
+      expect(
+        () => financeService.getBudgetRemaining(year: 2026, month: 12),
+        throwsException,
+      );
+    },
+  );
 }

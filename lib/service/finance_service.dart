@@ -98,31 +98,17 @@ class FinanceService {
 
   // get remaining budget (budgetLimit - totalExpense)
   double getBudgetRemaining({required int year, required int month}) {
-    Budget budget = getBudget(year: year, month: month);
+    final budget = _findBudgetOrNull(year: year, month: month);
+    if (budget == null) {
+      throw Exception('No budget has been set for $year-$month.');
+    }
     double expenses = totalExpense(year: year, month: month);
 
     return budget.limitAmount - expenses;
   }
 
-  // find budget for specific month
-  Budget getBudget({required int year, required int month}) {
-    for (final budget in budgetService.budgets) {
-      if (budget.year == year && budget.month == month) {
-        return budget;
-      }
-    }
-
-    throw Exception('No budget has been set for $year-$month.');
-  }
-
   Budget? getMonthlyBudget({required int year, required int month}) {
-    for (final budget in budgetService.budgets) {
-      if (budget.year == year && budget.month == month) {
-        return budget;
-      }
-    }
-
-    return null;
+    return _findBudgetOrNull(year: year, month: month);
   }
 
   // calculate total expenses for each category
@@ -139,5 +125,16 @@ class FinanceService {
     }
 
     return categoryTotals;
+  }
+
+  // find budget for specific month
+  Budget? _findBudgetOrNull({required int year, required int month}) {
+    for (final budget in budgetService.budgets) {
+      if (budget.year == year && budget.month == month) {
+        return budget;
+      }
+    }
+
+    return null;
   }
 }

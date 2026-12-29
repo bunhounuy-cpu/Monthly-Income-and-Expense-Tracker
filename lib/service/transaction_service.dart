@@ -14,7 +14,7 @@ class TransactionService {
       List.unmodifiable(_transactions.whereType<Expense>());
 
   void addTransaction(Transaction transaction) {
-    _validateTransaction(transaction);
+    _validateTitleAndAmount(transaction);
 
     if (_findTransactionOrNull(transaction.id) != null) {
       throw Exception(
@@ -23,28 +23,6 @@ class TransactionService {
     }
 
     _transactions.add(transaction);
-  }
-
-  void updateTransaction(Transaction updatedTransaction) {
-    _validateTransaction(updatedTransaction);
-
-    final index = _transactions.indexWhere(
-      (transaction) => transaction.id == updatedTransaction.id,
-    );
-    if (index == -1) {
-      throw Exception(
-        'Transaction with id "${updatedTransaction.id}" was not found.',
-      );
-    }
-
-    final existing = _transactions[index];
-    if (existing.runtimeType != updatedTransaction.runtimeType) {
-      throw Exception(
-        'Cannot change transaction type from ${existing.runtimeType} to ${updatedTransaction.runtimeType}.',
-      );
-    }
-
-    _transactions[index] = updatedTransaction;
   }
 
   void deleteTransaction({required String id}) {
@@ -56,7 +34,7 @@ class TransactionService {
     _transactions.remove(transaction);
   }
 
-  void _validateTransaction(Transaction transaction) {
+  void _validateTitleAndAmount(Transaction transaction) {
     if (transaction.title.trim().isEmpty) {
       throw Exception('title must not be empty.');
     }

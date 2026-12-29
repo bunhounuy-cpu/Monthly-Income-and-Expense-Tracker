@@ -5,6 +5,6 @@ import 'package:monthly_income_and_expense_tracker/ui/screens/app.dart';
 
 void main() {
   final financeService = FinanceService();
-  loadMockData(financeService);
+  mockData(financeService);
   runApp(App(financeService: financeService));
 }

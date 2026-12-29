@@ -10,7 +10,7 @@ List<Transaction> createMockTransactions() {
   final thisMonth = now.month;
   final prevMonthDate = DateTime(thisYear, thisMonth - 1);
 
-  return [
+  List<Transaction> data = [
     Income(
       title: 'Monthly allowance',
       amount: 200.00,
@@ -98,27 +98,15 @@ List<Transaction> createMockTransactions() {
       category: ExpenseCategory.SHOPPING,
     ),
   ];
+
+  return data;
 }
 
-List<Budget> createMockBudgets() {
-  final now = DateTime.now();
-  final prevMonthDate = DateTime(now.year, now.month - 1);
-
-  return [
-    Budget(year: now.year, month: now.month, limitAmount: 150.00),
-    Budget(
-      year: prevMonthDate.year,
-      month: prevMonthDate.month,
-      limitAmount: 150.00,
-    ),
-  ];
-}
-
-void loadMockData(FinanceService financeService) {
+void mockData(FinanceService financeService) {
   for (final transaction in createMockTransactions()) {
     financeService.transactionService.addTransaction(transaction);
   }
-  for (final budget in createMockBudgets()) {
-    financeService.budgetService.addBudget(budget);
-  }
+  financeService.budgetService.addBudget(
+    Budget(year: 2026, month: 11, limitAmount: 150.00),
+  );
 }

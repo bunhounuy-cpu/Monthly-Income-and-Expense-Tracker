@@ -17,7 +17,7 @@ class _BudgetFormState extends State<BudgetForm> {
   void initState() {
     super.initState();
     _amountController = TextEditingController(
-      text: widget.initialAmount?.toString(),
+      text: widget.initialAmount?.toString() ?? '',
     );
   }
 

@@ -6,7 +6,6 @@ class Income extends Transaction {
   final IncomeCategory category;
 
   Income({
-    super.id,
     required super.title,
     required super.amount,
     required super.date,

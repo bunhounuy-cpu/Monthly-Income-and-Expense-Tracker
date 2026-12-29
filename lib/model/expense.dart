@@ -15,7 +15,6 @@ class Expense extends Transaction {
   final ExpenseCategory category;
 
   Expense({
-    super.id,
     required super.title,
     required super.amount,
     required super.date,

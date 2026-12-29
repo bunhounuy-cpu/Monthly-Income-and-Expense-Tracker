@@ -10,10 +10,9 @@ abstract class Transaction {
   final String? note;
 
   Transaction({
-    String? id,
     required this.title,
     required this.amount,
     required this.date,
     this.note,
-  }) : id = id ?? _uuid.v4();
+  }) : id = _uuid.v4();
 }
