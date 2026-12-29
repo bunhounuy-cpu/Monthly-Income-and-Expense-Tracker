@@ -172,42 +172,6 @@ void main() {
     expect(financeService.totalExpense(year: 2026, month: 11), 3);
   });
 
-  test('budget is not exceeded when spending equals the limit', () {
-    final financeService = FinanceService();
-
-    financeService.budgetService.addBudget(
-      Budget(year: 2026, month: 12, limitAmount: 150),
-    );
-    financeService.transactionService.addTransaction(
-      Expense(
-        title: 'Laptop',
-        amount: 150,
-        date: DateTime(2026, 12, 30),
-        category: ExpenseCategory.OTHER,
-      ),
-    );
-
-    expect(financeService.isBudgetExceeded(year: 2026, month: 12), false);
-  });
-
-  test('budget is exceeded when spending is over the limit', () {
-    final financeService = FinanceService();
-
-    financeService.budgetService.addBudget(
-      Budget(year: 2026, month: 12, limitAmount: 100),
-    );
-    financeService.transactionService.addTransaction(
-      Expense(
-        title: 'Trip (Siem Reap)',
-        amount: 150,
-        date: DateTime(2026, 12, 30),
-        category: ExpenseCategory.OTHER,
-      ),
-    );
-
-    expect(financeService.isBudgetExceeded(year: 2026, month: 12), true);
-  });
-
   test('rejects adding a transaction with a duplicate id', () {
     final financeService = FinanceService();
 

@@ -30,10 +30,6 @@ class AppBottomNavigation extends StatelessWidget {
           icon: Icon(Icons.signal_cellular_alt_rounded),
           label: 'Summary',
         ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.compare_arrows_rounded),
-          label: 'Compare',
-        ),
       ],
     );
   }

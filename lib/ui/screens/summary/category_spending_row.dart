@@ -52,7 +52,7 @@ class CategorySpendingRow extends StatelessWidget {
                       widthFactor: clampedPercentage,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: AppColors.teal,
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(13),
                         ),
                       ),

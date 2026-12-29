@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:monthly_income_and_expense_tracker/service/finance_service.dart';
-import 'package:monthly_income_and_expense_tracker/ui/screens/compare/compare_screen.dart';
 import 'package:monthly_income_and_expense_tracker/ui/screens/home/home_screen.dart';
 import 'package:monthly_income_and_expense_tracker/ui/screens/summary/summary_screen.dart';
 import 'package:monthly_income_and_expense_tracker/ui/screens/transactions/transaction_screen.dart';
@@ -20,13 +19,12 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   int currentIndex = 0;
 
-  final List<String> titles = ['Home', 'Transactions', 'Summary', 'Compare'];
+  final List<String> titles = ['Home', 'Transactions', 'Summary'];
 
   List<Widget> get screens => [
     HomeScreen(financeService: widget.financeService),
     TransactionScreen(financeService: widget.financeService),
     SummaryScreen(financeService: widget.financeService),
-    CompareScreen(),
   ];
 
   @override

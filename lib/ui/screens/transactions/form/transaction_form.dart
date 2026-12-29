@@ -106,7 +106,7 @@ class _TransactionFormState extends State<TransactionForm> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 20),
       child: Form(
         key: formKey,
         child: Column(
@@ -122,35 +122,40 @@ class _TransactionFormState extends State<TransactionForm> {
                 ),
               ),
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 10),
             Divider(color: AppColors.border),
+            SizedBox(height: 12),
             TextFormField(
               controller: titleController,
               decoration: InputDecoration(labelText: 'Title'),
               validator: validateTitle,
             ),
+            SizedBox(height: 12),
             TextFormField(
               controller: amountController,
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(labelText: 'Amount'),
               validator: validateAmount,
             ),
-            SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Date: $date',
-                  style: TextStyle(
-                    fontSize: AppTexts.body,
-                    color: AppColors.textPrimary,
+            SizedBox(height: 16),
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Date: $date',
+                    style: TextStyle(
+                      fontSize: AppTexts.body,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
-                ),
-                TextButton(onPressed: pickDate, child: Text('Pick Date')),
-              ],
+                  TextButton(onPressed: pickDate, child: Text('Pick Date')),
+                ],
+              ),
             ),
             Divider(height: 1, color: AppColors.border),
-            SizedBox(height: 8),
+            SizedBox(height: 14),
             isIncome
                 ? DropdownButton<IncomeCategory>(
                     value: selectedIncomeCategory,
@@ -182,18 +187,22 @@ class _TransactionFormState extends State<TransactionForm> {
                       setState(() => selectedExpenseCategory = newCategory);
                     },
                   ),
+            SizedBox(height: 10),
             TextFormField(
               controller: noteController,
               decoration: InputDecoration(labelText: 'Note (optional)'),
             ),
             Spacer(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(onPressed: onCancelPressed, child: Text('Cancel')),
-                SizedBox(width: 10),
-                TextButton(onPressed: onCreatePressed, child: Text('Create')),
-              ],
+            Padding(
+              padding: EdgeInsets.only(top: 16, bottom: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(onPressed: onCancelPressed, child: Text('Cancel')),
+                  SizedBox(width: 12),
+                  TextButton(onPressed: onCreatePressed, child: Text('Create')),
+                ],
+              ),
             ),
           ],
         ),

@@ -125,15 +125,6 @@ class FinanceService {
     return null;
   }
 
-  //check if budget is exceeded
-  bool isBudgetExceeded({required int year, required int month}) {
-    double remaining = getBudgetRemaining(year: year, month: month);
-
-    if (remaining < 0) return true;
-
-    return false;
-  }
-
   // calculate total expenses for each category
   Map<ExpenseCategory, double> expensesByCategory({
     required int year,
@@ -148,55 +139,5 @@ class FinanceService {
     }
 
     return categoryTotals;
-  }
-
-  // compare expenses between two months by category
-  Map<ExpenseCategory, double> compareExpenseCategories({
-    required int fromYear,
-    required int fromMonth,
-    required int toYear,
-    required int toMonth,
-  }) {
-    final before = expensesByCategory(year: fromYear, month: fromMonth);
-    final after = expensesByCategory(year: toYear, month: toMonth);
-
-    // Combine all unique categories from both months into one set
-    final allCategories = {...before.keys, ...after.keys};
-    final Map<ExpenseCategory, double> change = {};
-
-    for (final category in allCategories) {
-      final oldAmount = before[category] ?? 0.0;
-      final newAmount = after[category] ?? 0.0;
-
-      change[category] = newAmount - oldAmount;
-    }
-
-    return change;
-  }
-
-  // compare total income between two months
-  double compareIncome({
-    required int fromYear,
-    required int fromMonth,
-    required int toYear,
-    required int toMonth,
-  }) {
-    double oldIncome = totalIncome(year: fromYear, month: fromMonth);
-    double newIncome = totalIncome(year: toYear, month: toMonth);
-
-    return newIncome - oldIncome;
-  }
-
-  // compare total expenses between two months
-  double compareExpenses({
-    required int fromYear,
-    required int fromMonth,
-    required int toYear,
-    required int toMonth,
-  }) {
-    double oldExpense = totalExpense(year: fromYear, month: fromMonth);
-    double newExpense = totalExpense(year: toYear, month: toMonth);
-
-    return newExpense - oldExpense;
   }
 }
